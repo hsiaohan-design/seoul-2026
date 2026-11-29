@@ -399,6 +399,12 @@ h3{font-size:17px;margin:0 0 4px}
 .foot{text-align:center;color:var(--muted);font-size:13px;margin:34px 0 24px}
 .foot a{font-weight:700}
 
+.cost{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px dashed var(--bc)}
+.cost:last-child{border-bottom:0}
+.cost .t{display:flex;flex-direction:column;gap:3px}
+.cost .t small{color:var(--muted);font-size:13px;line-height:1.5}
+.cost .v{font-weight:700;white-space:nowrap;text-align:right}
+
 /* 風格切換列（預覽用，平常不顯示） */
 .switcher{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;display:flex;gap:4px;background:var(--paper);border:1.5px solid var(--bc);border-radius:99px;padding:5px;box-shadow:var(--shadow-lift);max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none}
 .switcher button{border:0;background:none;border-radius:99px;padding:7px 10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;color:var(--ink);white-space:nowrap}
@@ -417,6 +423,7 @@ h3{font-size:17px;margin:0 0 4px}
     <section id="days"></section>
     <section id="list"></section>
     <section id="stay"></section>
+    <section id="costs"></section>
     <section id="essentials"></section>
     <p class="foot" id="foot"></p>
   </div>
@@ -467,9 +474,10 @@ const TRIP = {
         { k:"d1b", time:"11:20", cat:"move", title:"抵達仁川 T2", desc:"入境、領行李，順便開通 eSIM、買 T-money 卡（小朋友要買兒童卡）", tags:["walk"] },
         { k:"d1c", time:"12:30", cat:"move", title:"AREX 一般列車到弘大入口", desc:"搭「一般列車」才會停弘大入口（直達列車不停），約 55 分；行李太多可以改叫大型車", tags:["train"], map:"Incheon Airport Terminal 2 AREX" },
         { k:"d1d", time:"13:45", cat:"stay", title:"到住宿放行李", desc:"弘大入口站 1 號出口，步行約 3–7 分鐘", tags:["walk"], map:"홍대입구역 1번 출구" },
-        { k:"d1e", time:"14:30", cat:"food", title:"午餐＋午睡", desc:"早班機起得早，下午先讓小朋友睡一下，晚上才有體力", tags:["walk"] },
+        { k:"d1e2", time:"14:30", cat:"sight", title:"（可選）追樂天世界", desc:"要去的話：14:30 出門 → 蠶室約 40 分 → 15:15 入園，18:00 前要折返才趕得上弘大晚餐，實際只玩 2.5 小時。05:50 就在機場的 4 歲小孩撐不撐得住自己判斷——建議放掉，留給 12/18 之後有體力再說", tags:["train"], map:"Lotte World Seoul" },
+        { k:"d1e", time:"14:30", cat:"food", title:"午餐＋午睡（建議）", desc:"早班機起得早，下午先讓小朋友睡一下，晚上才有體力", tags:["walk"] },
         { k:"d1f", time:"18:00", cat:"food", title:"👫 和朋友會合：弘大美食", desc:"豬腳、烤肉、燒啤吃起來！朋友口袋名單：起司奶油炸雞、詹姆士起司豬排、興夫家部隊鍋、百年百歲蔘雞湯、元堂馬鈴薯排骨湯、細爆炒年糕", tags:["walk"], must:true, map:"Hongdae food street Seoul" },
-      ], tip:"朋友 12/16 就從高雄飛金浦，白天在玩江華 LUGE 和樂天世界，晚上再一起吃飯就好，不用趕。" },
+      ], tip:"朋友今天的行程：8:30 弘益大學 9 號出口集合去江華 LUGE，13:00 回到弘大、13:30 到明洞，下午轉戰樂天世界（弘大→蠶室約 40 分，3、4 號出口有地下通道直通）。我們落地時他們還在滑草，追不上，晚餐會合就好。" },
     { date:"2026-12-18", label:"南大門", title:"Day 2・文具玩具街與醫美", route:"弘大 → 會賢 → 弘大", move:"地鐵：弘大入口 → 首爾站 → 4 號線會賢，約 25 分", stay:"弘大住宿",
       items:[
         { k:"d2a", time:"09:00", cat:"food", title:"民宿早餐", desc:"文具街店家 10:00 才開，不用太早出門", tags:["walk"] },
@@ -505,7 +513,7 @@ const TRIP = {
           see:["北村路 11 街一帶的韓屋坡道","從巷子高處看出去的一片屋簷","三清洞的小店和咖啡廳"],
           how:"說話小聲、不要走進私人門口；坡道多，推車會比較辛苦，可以改抱或用背巾。", stay:"約 1 小時",
           src:[["Korea Times：北村限制參觀時段","https://www.koreatimes.co.kr/amp/southkorea/society/20241030/seouls-bukchon-hanok-village-to-restrict-visits-to-resolve-overtourism"]] } },
-        { k:"d3f", time:"16:30", cat:"shop", title:"👫 廣藏市場、買棉被", desc:"綠豆煎餅、麻藥飯捲；周邊寢具店可以買韓式棉被", tags:["taxi"], must:true, map:"Gwangjang Market",
+        { k:"d3f", time:"16:30", cat:"shop", title:"👫 廣藏市場、買棉被", desc:"地鐵鍾路 5 街站 8 號出口直達，09:00–23:00。綠豆煎餅、麻藥飯捲、生牛肉、生章魚；周邊寢具店可以買韓式棉被", tags:["taxi"], must:true, map:"Gwangjang Market",
           story:{ lead:"首爾最老的市場之一，吃小吃也能買棉被",
           body:["廣藏市場在 1905 年開業，是韓國最早的常設市場之一，現在仍是首爾最熱鬧的傳統市場。","市場中央的小吃攤最有名，尤其是現磨現煎的綠豆煎餅；周邊有很多布料、韓服布料和寢具店，不少人專程來買棉被。"],
           see:["綠豆煎餅攤現場磨豆、現煎","一口一條的麻藥飯捲","寢具店的韓式棉被"],
@@ -519,7 +527,7 @@ const TRIP = {
         { k:"d4b", time:"09:10", cat:"sight", title:"👫 魚飛溪谷冰川", desc:"冰谷 12/20 才開始開放，剛好是當天，出發前要再確認", tags:["walk"] },
         { k:"d4c", time:"10:30", cat:"sight", title:"👫 伊利希安江村滑雪渡假村", desc:"10:30–11:00 租雪具；11:00–16:30 基本滑雪教學 1 小時＋自由活動", tags:["walk"], must:true, map:"Elysian Gangchon Ski Resort" },
         { k:"d4d", time:"17:00", cat:"move", title:"巴士返回首爾", desc:"18:40 東大門 → 18:55 明洞 → 19:30 回到弘大站", tags:["bus"] },
-      ], tip:"雪場很冷，要穿防水的外套、褲子和手套，多帶一雙襪子和暖暖包。出發前跟旅行社確認 4 歲能不能上滑雪課。" },
+      ], tip:"目前分組：周家雙板 3、黃家雙板 3、蔡家 1 單板 2 雪橇、張江家雪橇 7。我們選雪橇（4 歲不能上滑雪課，雪橇 3 歲以上即可，但 3 歲以上一律大人價）。雪場很冷，防水外套褲、手套、多帶一雙襪子和暖暖包。" },
     { date:"2026-12-21", label:"回家", title:"Day 5・回溫暖的家", route:"弘大 → 仁川 T2 → 桃園", move:"AREX 一般列車約 55 分", stay:"溫暖的家",
       items:[
         { k:"d5a", time:"07:30", cat:"stay", title:"退房、和朋友道別", desc:"朋友搭 10:50 金浦的班機，8:30 出門", tags:["walk"] },
@@ -535,7 +543,7 @@ const TRIP = {
     { k:"t4", t:"和朋友確認住宿房型、入住和退房時間", note:"" },
     { k:"t5", t:"預約 id 皮膚科（12/18 15:00）", note:"講明 12/20 要在雪場待一天、12/21 搭機" },
     { k:"t6", t:"預約韓服（含 4 歲童裝）", note:"" },
-    { k:"t7", t:"報名 12/20 滑雪一日遊：選雪橇方案", note:"滑雪方案限 7 歲以上，4 歲只能雪橇；3 歲以上一律大人價" },
+    { k:"t7", t:"向黃家回報滑雪分組：雪橇方案", note:"滑雪方案限 7 歲以上，4 歲只能雪橇；3 歲以上一律大人價。裝備損毀遺失要照價賠償" },
     { k:"t8", t:"確認魚飛溪谷冰川 12/20 有開", note:"出發前 3 天" },
     { k:"t9", t:"買 eSIM、換韓元現金、買 T-money", note:"T-money 買 2 張就好，4 歲地鐵免費" },
     { k:"t10", t:"Uber 綁卡並在台灣先測試", note:"" },
@@ -574,6 +582,23 @@ const TRIP = {
       ["💉 id 皮膚科 術後注意事項", "https://www.idclinic.co.kr/zh-tw/hd/about/precautions"],
     ],
     note: "這些連結都要網路。民宿地址卡、航班資訊、訂單 QR、保單請存成手機截圖——地鐵站裡和山上收訊都不好。",
+  },
+  costs: {
+    title: "分攤費用",
+    lead: "只列我們這家要付的；金額以收款人公告為準。",
+    rows: [
+      ["住宿（4 晚）", "NT$ 16,587 / 家", "總額 82,936 ÷ 5 家，向巫家繳"],
+      ["12/20 滑雪一日遊", "待定", "黃家統籌報名，雪橇方案 × 我們的人數"],
+      ["韓服租借", "待定", "12/19 現場付，含 4 歲童裝"],
+      ["雪場現場現金", "₩40,000–60,000 / 人", "頭盔強制 ₩10,000；護目鏡+頭盔 ₩20,000、手套 ₩20,000，只收現金"],
+      ["我們的機票", "自付", "桃園↔仁川，和團體的高雄↔金浦分開"],
+    ],
+    skip: [
+      ["12/17 江華 LUGE", "每人 NT$ 800", "我們當天 11:20 才落地，趕不上 8:30 集合"],
+      ["12/18 證件照", "NT$ 2,368", "我們改逛南大門文具玩具街"],
+      ["12/17 樂天世界", "—", "改成午睡，見 Day 1 可選項目"],
+    ],
+    note: "窗口：住宿與 LUGE 找巫家，滑雪找黃家。現金建議在台灣先換一半、到弘大換錢所再換一半。",
   },
   stays: [
     { name:"弘大住宿（和朋友同住）", nights:"12/17–12/21（4 晚）", address:"弘大入口站 1 號出口步行 3–7 分鐘（完整地址見手機地址卡）", checkin:"待確認", checkout:"待確認", map:"홍대입구역 1번 출구", note:"弘大入口站 1 號出口步行約 3–7 分鐘；AREX 一般列車直達弘大入口站" },
@@ -654,7 +679,7 @@ function nowLocal(){
 const dayDiff = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
 
 function renderNav(){
-  const links = [["home","首頁"],["prep","準備"],["flights","航班"],["days","行程"],["list","清單"],["stay","住宿"],["essentials","必備"]];
+  const links = [["home","首頁"],["prep","準備"],["flights","航班"],["days","行程"],["list","清單"],["stay","住宿"],["costs","費用"],["essentials","必備"]];
   document.getElementById("topnav").innerHTML = `<span class="brand">${esc(TRIP.short)}</span>` +
     links.map(([id, n]) => `<a href="#${id}" data-id="${id}">${n}</a>`).join("");
 }
@@ -812,6 +837,18 @@ function renderStay(){
     </div>`).join("");
 }
 
+function renderCosts(){
+  const c = TRIP.costs, el = document.getElementById("costs");
+  if (!c) { el.remove(); return; }
+  const tbl = rs => `<div class="card">${rs.map(([a,b,d]) => `<div class="cost"><span class="t"><b>${esc(a)}</b>${d?`<small>${esc(d)}</small>`:""}</span><span class="v">${esc(b)}</span></div>`).join("")}</div>`;
+  el.innerHTML = `<h2>💰 ${esc(c.title)}</h2>
+    <p class="muted" style="margin:0 0 12px">${esc(c.lead)}</p>
+    ${tbl(c.rows)}
+    <h3 style="margin:22px 0 0">沒參加、不用分攤</h3>
+    ${tbl(c.skip)}
+    ${c.note ? `<p class="muted" style="margin-top:12px">${esc(c.note)}</p>` : ""}`;
+}
+
 function renderEssentials(){
   const e = TRIP.essentials, el = document.getElementById("essentials");
   if (!e) { el.remove(); return; }
@@ -871,7 +908,7 @@ if (SHOW_SWITCHER && !new URLSearchParams(location.search).has("bare")) {
     if (b) b.click();
   }, { passive: true });
 })();
-renderNav(); renderHome(); renderPrep(); renderFlights(); renderDays(true); renderList(); renderStay(); renderEssentials(); renderFoot(); watchNav();
+renderNav(); renderHome(); renderPrep(); renderFlights(); renderDays(true); renderList(); renderStay(); renderCosts(); renderEssentials(); renderFoot(); watchNav();
 </script>
 </body>
 </html>
