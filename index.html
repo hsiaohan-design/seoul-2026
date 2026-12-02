@@ -399,6 +399,17 @@ h3{font-size:17px;margin:0 0 4px}
 .foot{text-align:center;color:var(--muted);font-size:13px;margin:34px 0 24px}
 .foot a{font-weight:700}
 
+.fx-rates{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.fx-cell{text-align:center;padding:10px 4px;border-radius:12px;background:var(--tint)}
+.fx-cell span{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+.fx-cell b{font-size:17px;white-space:nowrap}
+.fx-calc{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fx-calc label{display:flex;align-items:center;gap:6px;font-size:19px;font-weight:700;flex:1 1 150px}
+.fx-calc input{flex:1;min-width:0;font:inherit;font-size:18px;padding:10px 12px;border:1.5px solid var(--bc);border-radius:12px;background:var(--paper);color:var(--ink);min-height:44px}
+.fx-eq{color:var(--muted)}
+.fx-calc b{font-size:20px;white-space:nowrap}
+.fx-note{margin:12px 0 0;font-size:13px;line-height:1.7}
+
 .mday{margin:26px 0 10px;font-size:15px;letter-spacing:.04em}
 .mleg{margin-bottom:12px}
 .mhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:16px}
@@ -1016,6 +1027,16 @@ function renderEssentials(){
       ${a.note ? `<p class="muted" style="margin-top:10px;text-align:left">${esc(a.note)}</p>` : ""}
       <div class="btns"><a class="btn main" href="${mapUrl(a.map || a.ko)}" target="_blank" rel="noopener">📍 開地圖</a></div>
     </div>
+    <h3 style="margin:26px 0 0">💱 匯率換算</h3>
+    <div class="card fx">
+      <div class="fx-rates" id="fx-rates"><span class="muted">抓取匯率中…</span></div>
+      <div class="fx-calc">
+        <label>₩<input id="fx-krw" type="number" inputmode="numeric" placeholder="輸入韓元" autocomplete="off"></label>
+        <span class="fx-eq">＝</span>
+        <b id="fx-twd">NT$ —</b>
+      </div>
+      <p class="muted fx-note" id="fx-note">參考中價，換錢所實際牌價會略低一點。</p>
+    </div>
     ${e.cash ? `
     <h3 style="margin:26px 0 0">💱 ${esc(e.cash.title)}</h3>
     <p class="muted" style="margin:8px 0 12px">${esc(e.cash.lead)}</p>
@@ -1031,6 +1052,46 @@ function renderEssentials(){
     <h3 style="margin:22px 0 0">🔗 常用連結</h3>
     <div class="btns">${e.links.map(([t, u]) => `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join("")}</div>
     ${e.note ? `<p class="muted" style="margin-top:12px">${esc(e.note)}</p>` : ""}`;
+}
+
+function initFX(){
+  const box = document.getElementById("fx-rates"), note = document.getElementById("fx-note");
+  const inp = document.getElementById("fx-krw"), out = document.getElementById("fx-twd");
+  if (!box) return;
+  const KEY = "fx";
+  const nt = n => "NT$ " + n.toLocaleString("zh-TW", { maximumFractionDigits: n < 100 ? 1 : 0 });
+  const show = (d, stale) => {
+    const twd = d.TWD, usd = d.USD;            // 1 KRW = ? TWD / ? USD
+    box.innerHTML = [
+      ["₩1,000", nt(1000 * twd)],
+      ["₩10,000", nt(10000 * twd)],
+      ["US$100", "₩" + Math.round(100 / usd).toLocaleString("en-US")],
+    ].map(([a, b]) => `<div class="fx-cell"><span>${a}</span><b>${b}</b></div>`).join("");
+    const when = d.at ? new Date(d.at).toLocaleDateString("zh-TW") : "";
+    note.textContent = (stale ? "⚠️ 目前離線，用的是 " + when + " 存下來的匯率。" : "匯率日期 " + when + "。")
+      + "參考中價，換錢所實際牌價會略低一點。";
+    const calc = () => {
+      const v = parseFloat(inp.value);
+      out.textContent = isFinite(v) && v > 0 ? nt(v * twd) : "NT$ —";
+    };
+    inp.oninput = calc; calc();
+  };
+  const cached = store.get(KEY, null);
+  if (cached) show(cached, true);
+  const fail = () => {
+    if (cached) return;
+    box.innerHTML = `<span class="muted">連不到匯率服務。開啟網路後重新整理，或點下面的「今日匯率・換錢所比價」。</span>`;
+    note.textContent = "心算小技巧：韓元去掉最後一位、再打個折，大概就是台幣。現場以店家牌價為準。";
+  };
+  if (typeof fetch !== "function") { fail(); return; }
+  fetch("https://open.er-api.com/v6/latest/KRW")
+    .then(r => r.json())
+    .then(j => {
+      if (!j || !j.rates || !j.rates.TWD || !j.rates.USD) throw 0;
+      const d = { TWD: j.rates.TWD, USD: j.rates.USD, at: Date.now() };
+      store.set(KEY, d); show(d, false);
+    })
+    .catch(fail);
 }
 
 function renderFoot(){
@@ -1069,7 +1130,7 @@ if (SHOW_SWITCHER && !new URLSearchParams(location.search).has("bare")) {
     if (b) b.click();
   }, { passive: true });
 })();
-renderNav(); renderHome(); renderPrep(); renderFlights(); renderDays(true); renderList(); renderStay(); renderMetro(); renderCosts(); renderEssentials(); renderFoot(); watchNav();
+renderNav(); renderHome(); renderPrep(); renderFlights(); renderDays(true); renderList(); renderStay(); renderMetro(); renderCosts(); renderEssentials(); initFX(); renderFoot(); watchNav();
 </script>
 </body>
 </html>
