@@ -474,7 +474,7 @@ const TRIP = {
       ["再確認 K-ETA 規定","免申請措施到 2026/12/31，出發前一週上 K-ETA 官網看最新公告"],
       ["填 e-Arrival Card","出發前 3 天內（約 12/14 之後）上官網填，每人一份；住宿地址照手機裡的地址卡截圖填"],
       ["裝 App 並登入","Uber、Kakao T、Naver Map、Papago、華航 App；Uber 先在台灣綁卡測試"],
-      ["買 eSIM、換韓元","兩個大人各一組網路，走散才聯絡得到；市場小攤要現金"],
+      ["買 eSIM、換外幣","兩個大人各一組網路。韓元在台灣只換 ₩50,000–60,000 應急，其餘帶美金百元大鈔到明洞換——詳見「必備 → 換錢計畫」"],
     ],
     fees: [["免簽","觀光 90 天內"],["免費","e-Arrival Card"],["約 ₩5,000","AREX 一般列車／人"]],
     note: "規定和費用以官方網站最新公告為準。AREX 票價依官網與車站現場為準。",
@@ -493,7 +493,7 @@ const TRIP = {
         { k:"d1c", time:"12:30", cat:"move", title:"AREX 一般列車到弘大入口", desc:"搭「一般列車」才會停弘大入口（直達列車不停），約 55 分；行李太多可以改叫大型車", tags:["train"], map:"Incheon Airport Terminal 2 AREX" },
         { k:"d1d", time:"13:45", cat:"stay", title:"到住宿放行李", desc:"弘大入口站 1 號出口，步行約 3–7 分鐘", tags:["walk"], map:"홍대입구역 1번 출구" },
         { k:"d1e", time:"14:15", cat:"move", title:"前往明洞", desc:"2 號線弘大入口 → 乙支路入口（約 18 分），1 號出口走 5–7 分鐘進明洞街；或 AREX 到首爾站轉 4 號線 2 站到明洞站", tags:["train"], map:"Myeongdong Station Seoul" },
-        { k:"d1f0", time:"14:50", cat:"shop", title:"明洞 The North Face", desc:"明洞站 2 號出口走出來就看得到，整棟 4 層樓（STORE & CAFE），退溪路 128 號，10:00–21:00。順便在明洞吃午餐或點心", tags:["walk"], must:true, map:"서울 중구 퇴계로 128",
+        { k:"d1f0", time:"14:50", cat:"shop", title:"明洞 The North Face", desc:"明洞站 2 號出口走出來就看得到，整棟 4 層樓（STORE & CAFE），退溪路 128 號，10:00–21:00。💱 順便把美金換掉——明洞匯率全首爾最好。也在這裡吃午餐或點心", tags:["walk"], must:true, map:"서울 중구 퇴계로 128",
           story:{ lead:"在韓國買羽絨和雪衣，比台灣划算也更保暖",
           body:["明洞是首爾最密集的購物街區之一，戶外與運動品牌的旗艦店幾乎都在這裡設點，款式和尺碼比台灣門市齊全。","韓國的冬天比台灣冷得多，當地版本的羽絨與雪衣在保暖規格上通常做得更足——第一天就買到，12/20 滑雪當天正好派上用場。"],
           see:["韓國才有的限定白標 White Label","4 層樓一次逛完，樓上有 Cafe 可以休息","童裝尺碼比台灣齊全"],
@@ -577,7 +577,8 @@ const TRIP = {
     { k:"t6", t:"預約韓服（含 4 歲童裝）", note:"" },
     { k:"t7", t:"向黃家回報滑雪分組：雪橇方案", note:"滑雪方案限 7 歲以上，4 歲只能雪橇；3 歲以上一律大人價。裝備損毀遺失要照價賠償" },
     { k:"t8", t:"確認魚飛溪谷冰川 12/20 有開", note:"出發前 3 天" },
-    { k:"t9", t:"買 eSIM、換韓元現金、買 T-money", note:"T-money 買 2 張就好，4 歲地鐵免費。南大門兩條批發街都收現金為主，12/18 要多帶" },
+    { k:"t9", t:"台灣換 ₩50,000＋領 US$300 百元鈔", note:"韓元只夠落地買 T-money 和 AREX；美金 12/17 下午在明洞換。T-money 買 2 張就好，4 歲地鐵免費" },
+    { k:"t9b", t:"開通金融卡國際提款、設 4 位數密碼", note:"換錢的備案。台灣的 6 位數密碼在韓國 ATM 刷不過" },
     { k:"t10", t:"Uber 綁卡並在台灣先測試", note:"" },
     { k:"t11", t:"帶防水手套、毛帽、暖暖包、保溫瓶", note:"手套務必從台灣帶，雪場現場不一定有兒童尺寸" },
     { k:"t12", t:"準備滑雪日現場現金 ₩40,000–60,000", note:"頭盔強制 ₩10,000；護目鏡+頭盔 ₩20,000、手套 ₩20,000，只收現金" },
@@ -592,6 +593,25 @@ const TRIP = {
       en: "Hongik Univ. Stn. Exit 1, Mapo-gu, Seoul",
       note: "完整門牌不放網路。出發前把「民宿地址卡」圖片存進手機相簿＋設成最愛，給司機看圖片最快。門口是黃色牆面＋白色 Luda 字樣。",
       map: "홍대입구역 1번 출구",
+    },
+    cash: {
+      title: "換錢計畫",
+      lead: "明洞換錢所是「現金換現金」——一定要從台灣帶外幣紙鈔過去，否則只能走 ATM。",
+      steps: [
+        ["① 台灣先換少量韓元", "₩50,000–60,000", "只為落地後兩小時用：買 2 張 T-money（空卡約 ₩4,000／張）＋各儲值 ₩20,000，加上 AREX 車資。機場匯率差，不要在那裡換大錢"],
+        ["② 帶美金現金", "US$300 上下", "全部換成 100 元大鈔。韓國換錢所牌價按面額分，$100 的匯率明顯比 $20、$50 好；台幣的買賣價差又比美金大一截"],
+        ["③ 12/17 下午在明洞換大宗", "換掉全部美金", "明洞本來就是當天行程。這一帶的私人換錢所是全首爾匯率最好的一檔，多走兩家比一下牌子上的數字再換"],
+      ],
+      need: [
+        ["滑雪現場（頭盔・手套・護目鏡）", "₩80,000–120,000"],
+        ["南大門文具街＋童裝街", "₩100,000–150,000"],
+        ["廣藏市場小吃＋寢具", "₩50,000–80,000"],
+        ["T-money 2 張＋儲值", "₩40,000"],
+        ["零星計程車、小吃", "₩50,000"],
+      ],
+      total: "約 ₩350,000–450,000",
+      backup: "備案：出發前到銀行開通金融卡「國際提款」並設 4 位數密碼（台灣的 6 位數在韓國 ATM 刷不過）。弘大、明洞的 CU／GS25 都有 Global ATM，每筆約 ₩3,500 ＋ 台灣發卡行手續費，一次領 ₩200,000 以上才划算。用不到也沒損失。",
+      warn: "換錢所多半 09:00–20:00、週日縮短或公休。12/17 是星期四，正常營業。弘大入口站附近也有幾家，住宿走得到，當備案。",
     },
     tels: [
       ["119", "火警・救護車", "韓國境內直撥"],
@@ -996,7 +1016,15 @@ function renderEssentials(){
       ${a.note ? `<p class="muted" style="margin-top:10px;text-align:left">${esc(a.note)}</p>` : ""}
       <div class="btns"><a class="btn main" href="${mapUrl(a.map || a.ko)}" target="_blank" rel="noopener">📍 開地圖</a></div>
     </div>
-    <h3 style="margin:22px 0 0">☎️ 緊急電話</h3>
+    ${e.cash ? `
+    <h3 style="margin:26px 0 0">💱 ${esc(e.cash.title)}</h3>
+    <p class="muted" style="margin:8px 0 12px">${esc(e.cash.lead)}</p>
+    <div class="card">${e.cash.steps.map(([a,b,d]) => `<div class="cost"><span class="t"><b>${esc(a)}</b><small>${esc(d)}</small></span><span class="v">${esc(b)}</span></div>`).join("")}</div>
+    <h4 style="margin:18px 0 8px;font-size:15px">現金大概要多少</h4>
+    <div class="card">${e.cash.need.map(([a,b]) => `<div class="cost"><span class="t"><b>${esc(a)}</b></span><span class="v">${esc(b)}</span></div>`).join("")}<div class="cost" style="border-top:2px solid var(--bc);margin-top:4px;padding-top:12px"><span class="t"><b>合計</b></span><span class="v">${esc(e.cash.total)}</span></div></div>
+    <p class="mwarn" style="margin-top:12px">⚠️ ${esc(e.cash.warn)}</p>
+    <p class="muted" style="margin-top:10px">${esc(e.cash.backup)}</p>` : ""}
+    <h3 style="margin:26px 0 0">☎️ 緊急電話</h3>
     <div class="card">${e.tels.map(([n, t, s]) => `<a class="tel" href="tel:${esc(n.replace(/[^0-9+]/g, ""))}"><span class="tx"><b>${esc(t)}</b><small>${esc(s)}</small></span><span class="num">${esc(n)}</span></a>`).join("")}</div>
     <h3 style="margin:22px 0 0">🚇 站牌上的韓文</h3>
     <div class="card"><dl class="words">${e.words.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl></div>
