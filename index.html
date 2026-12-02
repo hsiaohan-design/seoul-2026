@@ -399,6 +399,23 @@ h3{font-size:17px;margin:0 0 4px}
 .foot{text-align:center;color:var(--muted);font-size:13px;margin:34px 0 24px}
 .foot a{font-weight:700}
 
+.mday{margin:26px 0 10px;font-size:15px;letter-spacing:.04em}
+.mleg{margin-bottom:12px}
+.mhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:16px}
+.mline{display:inline-flex;align-items:baseline;gap:6px;color:#fff;border-radius:99px;padding:4px 11px;font-size:13px;font-weight:700;white-space:nowrap}
+.mline i{font-style:normal;opacity:.85;font-size:12px}
+.mride{color:var(--muted);font-size:14px;margin:8px 0 12px}
+.mpath{position:relative;padding-left:22px}
+.mpath:before{content:"";position:absolute;left:5px;top:10px;bottom:10px;width:3px;background:var(--lc);border-radius:3px;opacity:.5}
+.mstn{position:relative;padding:5px 0}
+.mdot{position:absolute;left:-22px;top:9px;width:13px;height:13px;border-radius:50%;background:var(--paper);border:3px solid var(--lc)}
+.mstn.b .mdot{background:var(--lc)}
+.mtx{display:flex;flex-direction:column;gap:2px}
+.mtx b{font-size:19px;line-height:1.3}
+.mzh{font-size:14px;color:var(--muted)}
+.mtx small{font-size:13.5px;line-height:1.6;margin-top:3px}
+.mwarn{margin:12px 0 0;font-size:13.5px;line-height:1.7;padding:9px 12px;border-radius:10px;background:var(--tint);border:1px dashed var(--bc)}
+
 .cost{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px dashed var(--bc)}
 .cost:last-child{border-bottom:0}
 .cost .t{display:flex;flex-direction:column;gap:3px}
@@ -423,6 +440,7 @@ h3{font-size:17px;margin:0 0 4px}
     <section id="days"></section>
     <section id="list"></section>
     <section id="stay"></section>
+    <section id="metro"></section>
     <section id="costs"></section>
     <section id="essentials"></section>
     <p class="foot" id="foot"></p>
@@ -592,6 +610,7 @@ const TRIP = {
     ],
     links: [
       ["💱 今日匯率・換錢所比價", "https://creatrip.com/exchange"],
+      ["🚇 首爾地鐵路線圖（官方）", "https://www.seoulmetro.co.kr/en/cyberStation.do"],
       ["⛷ 12/20 滑雪行程（AsiaYo）", "https://asiayo.com/zh-tw/activity/125228/"],
       ["💉 id 皮膚科 術後注意事項", "https://www.idclinic.co.kr/zh-tw/hd/about/precautions"],
     ],
@@ -613,6 +632,78 @@ const TRIP = {
       ["12/17 樂天世界", "—", "我們改去明洞逛 The North Face"],
     ],
     note: "窗口：住宿與 LUGE 找巫家，滑雪找黃家。現金建議在台灣先換一半、到弘大換錢所再換一半。",
+  },
+  lines: {
+    "1":  ["1 號線","1호선","#0052A4"],
+    "2":  ["2 號線","2호선","#00A84D"],
+    "3":  ["3 號線","3호선","#EF7C1C"],
+    "4":  ["4 號線","4호선","#00A5DE"],
+    "A":  ["機場鐵路 AREX","공항철도","#0090D2"],
+    "K":  ["京義中央線","경의중앙선","#77C4A3"],
+  },
+  metro: {
+    title: "地鐵動線",
+    lead: "每一段都寫明起訖站、線別顏色和出口。站名以韓文為準——站內指標和廣播都只有韓文和英文。",
+    legs: [
+      { day:"Day 1 · 12/17", what:"機場 → 民宿",
+        line:"A", ride:"約 55 分・直達不換車",
+        from:{ ko:"인천공항2터미널", zh:"仁川機場第 2 航廈", code:"A11", exit:"地下 1 樓，跟著 Airport Railroad 藍色指標" },
+        to:{ ko:"홍대입구", zh:"弘大入口", code:"A03", exit:"1 번 출구（1 號出口）→ 民宿步行 3–7 分" },
+        warn:"務必搭「일반（一般列車）」，藍色閘口。橘色的「직통（直達列車）」不停弘大入口。" },
+      { day:"Day 1 · 12/17", what:"民宿 → 明洞",
+        line:"A", ride:"第 1 段：弘大入口 → 首爾站，約 15 分",
+        from:{ ko:"홍대입구", zh:"弘大入口", code:"A03", exit:"" },
+        to:{ ko:"서울역", zh:"首爾站", code:"A01", exit:"站內轉 4 號線" },
+        warn:"也可改搭 경의중앙선（京義中央線）到首爾站，一樣的。" },
+      { day:"Day 1 · 12/17", what:"（續）轉 4 號線到明洞",
+        line:"4", ride:"2 站・약 4 分",
+        from:{ ko:"서울역", zh:"首爾站", code:"426", exit:"往 안산·오이도（安山·烏耳島）方向" },
+        to:{ ko:"명동", zh:"明洞", code:"424", exit:"2 번 출구（2 號出口）→ The North Face 整棟 4 層樓" } },
+      { day:"Day 1 · 12/17", what:"明洞 → 民宿", line:"4", ride:"原路折返，約 25 分",
+        from:{ ko:"명동", zh:"明洞", code:"424", exit:"往 당고개（堂站）方向到首爾站" },
+        to:{ ko:"홍대입구", zh:"弘大入口", code:"A03", exit:"1 번 출구" } },
+
+      { day:"Day 2 · 12/18", what:"民宿 → 南大門",
+        line:"A", ride:"第 1 段：弘大入口 → 首爾站，約 15 分",
+        from:{ ko:"홍대입구", zh:"弘大入口", code:"A03", exit:"" },
+        to:{ ko:"서울역", zh:"首爾站", code:"A01", exit:"站內轉 4 號線" } },
+      { day:"Day 2 · 12/18", what:"（續）轉 4 號線到會賢",
+        line:"4", ride:"1 站・약 2 分",
+        from:{ ko:"서울역", zh:"首爾站", code:"426", exit:"往 안산·오이도 方向" },
+        to:{ ko:"회현", zh:"會賢", code:"425", exit:"5 번 출구 → 南大門市場、文具玩具街｜6 번 출구 → 童裝街（아동복거리），出口旁有置物櫃" } },
+      { day:"Day 2 · 12/18", what:"南大門 → 民宿", line:"4", ride:"原路折返，約 25 分",
+        from:{ ko:"회현", zh:"會賢", code:"425", exit:"" },
+        to:{ ko:"홍대입구", zh:"弘大入口", code:"A03", exit:"1 번 출구" },
+        warn:"13:40 一定要上車，15:00 的醫美是預約制。" },
+      { day:"Day 2 · 12/18", what:"民宿 → id 皮膚科", line:"2", ride:"步行，不用搭車",
+        from:{ ko:"홍대입구", zh:"弘大入口", code:"239", exit:"" },
+        to:{ ko:"홍대입구", zh:"弘大入口", code:"239", exit:"9 번 출구（9 號出口）→ 양화로 140 楊花路 140 號 H-CUBE 10 樓" } },
+
+      { day:"Day 3 · 12/19", what:"民宿 → 景福宮（建議叫車，地鐵為備案）",
+        line:"3", ride:"弘大入口搭 2 號線到 을지로3가 轉 3 號線，約 30 分",
+        from:{ ko:"홍대입구", zh:"弘大入口", code:"239", exit:"" },
+        to:{ ko:"경복궁", zh:"景福宮", code:"327", exit:"5 번 출구（5 號出口）→ 景福宮售票處最近" },
+        warn:"帶小孩又要穿韓服，這天還是叫車最省力。" },
+      { day:"Day 3 · 12/19", what:"景福宮 → 北村韓屋村", line:"3", ride:"1 站・약 2 分",
+        from:{ ko:"경복궁", zh:"景福宮", code:"327", exit:"往 오금（梧琴）方向" },
+        to:{ ko:"안국", zh:"安國", code:"328", exit:"2 번 출구（2 號出口）→ 北村韓屋村" } },
+      { day:"Day 3 · 12/19", what:"北村 → 廣藏市場", line:"1", ride:"建議叫車；搭地鐵要在 종로3가 轉 1 號線",
+        from:{ ko:"안국", zh:"安國", code:"328", exit:"" },
+        to:{ ko:"종로5가", zh:"鐘路 5 街", code:"130", exit:"8 번 출구（8 號出口）→ 廣藏市場，09:00–23:00" },
+        warn:"買了棉被就叫車回弘大，不要扛著擠地鐵。" },
+
+      { day:"Day 4 · 12/20", what:"民宿 → 滑雪巴士集合點", line:"2", ride:"步行，07:00 集合",
+        from:{ ko:"홍대입구", zh:"弘大入口", code:"239", exit:"" },
+        to:{ ko:"홍대입구", zh:"弘大入口", code:"239", exit:"4 번 출구（4 號出口）→ 滑雪一日遊巴士上車處" },
+        warn:"06:45 就要到，冬天天還沒亮，前一晚先設兩個鬧鐘。" },
+
+      { day:"Day 5 · 12/21", what:"民宿 → 仁川機場",
+        line:"A", ride:"約 55 分・直達不換車",
+        from:{ ko:"홍대입구", zh:"弘大入口", code:"A03", exit:"08:00 上車" },
+        to:{ ko:"인천공항2터미널", zh:"仁川機場第 2 航廈", code:"A11", exit:"直接上到 3 樓出境大廳" },
+        warn:"一樣搭「일반」。週一早上地面會塞車，地鐵最準時。" },
+    ],
+    note: "出口編號以現場指標為準。站內找出口看「출구」，轉車看「환승」，確認方向看「방면」。",
   },
   stays: [
     { name:"弘大住宿（和朋友同住）", nights:"12/17–12/21（4 晚）", address:"弘大入口站 1 號出口步行 3–7 分鐘（完整地址見手機地址卡）", checkin:"待確認", checkout:"待確認", map:"홍대입구역 1번 출구", note:"弘大入口站 1 號出口步行約 3–7 分鐘；AREX 一般列車直達弘大入口站" },
@@ -693,7 +784,7 @@ function nowLocal(){
 const dayDiff = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
 
 function renderNav(){
-  const links = [["home","首頁"],["prep","準備"],["flights","航班"],["days","行程"],["list","清單"],["stay","住宿"],["costs","費用"],["essentials","必備"]];
+  const links = [["home","首頁"],["prep","準備"],["flights","航班"],["days","行程"],["list","清單"],["stay","住宿"],["metro","地鐵"],["costs","費用"],["essentials","必備"]];
   document.getElementById("topnav").innerHTML = `<span class="brand">${esc(TRIP.short)}</span>` +
     links.map(([id, n]) => `<a href="#${id}" data-id="${id}">${n}</a>`).join("");
 }
@@ -863,6 +954,34 @@ function renderCosts(){
     ${c.note ? `<p class="muted" style="margin-top:12px">${esc(c.note)}</p>` : ""}`;
 }
 
+function renderMetro(){
+  const m = TRIP.metro, el = document.getElementById("metro");
+  if (!m) { el.remove(); return; }
+  const L = TRIP.lines || {};
+  const chip = k => { const l = L[k]; return l ? `<span class="mline" style="background:${l[2]}">${esc(l[0])}<i>${esc(l[1])}</i></span>` : ""; };
+  const stn = (o, kind) => `<div class="mstn ${kind}">
+      <span class="mdot"></span>
+      <span class="mtx">
+        <b>${esc(o.ko)}</b><span class="mzh">${esc(o.zh)}${o.code ? ` · ${esc(o.code)}` : ""}</span>
+        ${o.exit ? `<small>${esc(o.exit)}</small>` : ""}
+      </span></div>`;
+  let cur = "";
+  el.innerHTML = `<h2>🚇 ${esc(m.title)}</h2>
+    <p class="muted" style="margin:0 0 14px">${esc(m.lead)}</p>` +
+    m.legs.map(g => {
+      const head = g.day !== cur ? (cur = g.day, `<h3 class="mday">${esc(g.day)}</h3>`) : "";
+      return head + `<div class="card mleg">
+        <div class="mhead">${chip(g.line)}<b>${esc(g.what)}</b></div>
+        <div class="mride">${esc(g.ride)}</div>
+        <div class="mpath" style="--lc:${(L[g.line] || [,,"#999"])[2]}">
+          ${stn(g.from, "a")}${stn(g.to, "b")}
+        </div>
+        ${g.warn ? `<p class="mwarn">⚠️ ${esc(g.warn)}</p>` : ""}
+      </div>`;
+    }).join("") +
+    `<p class="muted" style="margin-top:12px">${esc(m.note)}</p>`;
+}
+
 function renderEssentials(){
   const e = TRIP.essentials, el = document.getElementById("essentials");
   if (!e) { el.remove(); return; }
@@ -922,7 +1041,7 @@ if (SHOW_SWITCHER && !new URLSearchParams(location.search).has("bare")) {
     if (b) b.click();
   }, { passive: true });
 })();
-renderNav(); renderHome(); renderPrep(); renderFlights(); renderDays(true); renderList(); renderStay(); renderCosts(); renderEssentials(); renderFoot(); watchNav();
+renderNav(); renderHome(); renderPrep(); renderFlights(); renderDays(true); renderList(); renderStay(); renderMetro(); renderCosts(); renderEssentials(); renderFoot(); watchNav();
 </script>
 </body>
 </html>
