@@ -399,6 +399,16 @@ h3{font-size:17px;margin:0 0 4px}
 .foot{text-align:center;color:var(--muted);font-size:13px;margin:34px 0 24px}
 .foot a{font-weight:700}
 
+.sz{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px dashed var(--bc);cursor:pointer}
+.sz:last-child{border-bottom:0}
+.sz input{width:22px;height:22px;margin-top:2px;flex:0 0 auto;accent-color:var(--accent,#d66c3a)}
+.sz-t{display:flex;flex-direction:column;gap:3px}
+.sz-t b{font-size:17px}
+.sz-t em{font-style:normal;display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;color:#fff;background:#ba3e3e;border-radius:99px;padding:2px 9px;margin-top:2px}
+.sz-t small{font-size:13.5px;color:var(--muted)}
+.sz.on .sz-t b{text-decoration:line-through;opacity:.5}
+.sz.on .sz-t small,.sz.on .sz-t em{opacity:.45}
+
 .shop{padding:12px 0;border-bottom:1px dashed var(--bc)}
 .shop:last-child{border-bottom:0}
 .sh-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
@@ -460,6 +470,7 @@ h3{font-size:17px;margin:0 0 4px}
     <section id="flights"></section>
     <section id="days"></section>
     <section id="list"></section>
+    <section id="shopping"></section>
     <section id="stay"></section>
     <section id="metro"></section>
     <section id="costs"></section>
@@ -517,8 +528,8 @@ const TRIP = {
         { k:"d1f0", time:"14:50", cat:"shop", title:"明洞 The North Face", desc:"明洞站 2 號出口走出來就看得到，整棟 4 層樓（STORE & CAFE），退溪路 128 號，10:00–21:00。💱 順便把美金換掉——明洞匯率全首爾最好。也在這裡吃午餐或點心", tags:["walk"], must:true, map:"서울 중구 퇴계로 128",
           story:{ lead:"在韓國買羽絨和雪衣，比台灣划算也更保暖",
           body:["明洞是首爾最密集的購物街區之一，戶外與運動品牌的旗艦店幾乎都在這裡設點，款式和尺碼比台灣門市齊全。","韓國的冬天比台灣冷得多，當地版本的羽絨與雪衣在保暖規格上通常做得更足——第一天就買到，12/20 滑雪當天正好派上用場。"],
-          see:["韓國才有的限定白標 White Label","4 層樓一次逛完，樓上有 Cafe 可以休息","童裝尺碼比台灣齊全"],
-          how:"結帳前出示護照辦即時退稅（單筆未達 ₩600,000 多半可現場退）。外套體積大，回程託運只有 1 件／人，買了直接穿上身最省空間。", stay:"約 2 小時",
+          see:["1F 韓國限定白標 White Label（台灣買不到）","2F 特價區，特價可到半價","B1 兒童區，還有刺繡服務"],
+          how:"🎯 優先找這三樣（最容易缺貨）：29 cm 防水鞋、110 cm 兒童長版外套、19 cm 兒童防水靴。結帳前出示護照辦現場退稅，金額當場扣掉。外套和鞋體積大，第一天買好、後面幾天直接穿出門，行李箱就不用塞。", stay:"約 2 小時",
           fact:"12 月的首爾日落約 17:15，明洞的聖誕燈飾天一黑就會亮起來。",
           src:[["The North Face 明洞店（韓國觀光公社）","https://www.ktriptips.com/eng/shopping/4031569"]] } },
         { k:"d1e3", time:"16:40", cat:"sight", title:"新世界百貨本店 聖誕燈光秀", desc:"從明洞街走過去約 10 分。外牆「신세계스퀘어」每天 17:00–24:00 放映，一輪約 3 分 40 秒，免費。看一兩輪就走，人很多", tags:["walk"], must:true, map:"신세계백화점 본점",
@@ -543,7 +554,7 @@ const TRIP = {
           fact:"週日很多批發店不開，12/18 是星期五，正常營業。",
           src:[["南大門市場官方網站","https://www.namdaemunmarket.co.kr/"]] } },
         { k:"d2d", time:"11:50", cat:"food", title:"南大門市場午餐", desc:"文具店 12:00 午休，正好吃飯。市場裡小吃很多", tags:["walk"] },
-        { k:"d2d2", time:"12:30", cat:"shop", title:"南大門童裝一條街", desc:"會賢站 6 號出口，和文具街是不同一條。週一至週六 10:00–17:00，不受中午午休影響。現金居多、可以殺價", tags:["walk"], must:true, map:"남대문 아동복거리",
+        { k:"d2d2", time:"12:30", cat:"shop", title:"南大門童裝一條街", desc:"會賢站 6 號出口，和文具街是不同一條。0–12 歲童裝，很多韓國製。🎯 目標：110 cm 冬天內搭、外套、保暖配件。週一至週六 10:00–17:00，不受午休影響。現金居多、可以殺價", tags:["walk"], must:true, map:"남대문 아동복거리",
           story:{ lead:"整條街都是童裝批發，殺價是基本動作",
           body:["南大門市場裡有好幾條專門商街，아동복거리（童裝街）是其中之一，整排店家賣童裝、童鞋和配件，以批發價為主。","和同在南大門的文具玩具街不同，童裝街中午不休息，一路開到 17:00，所以安排在文具街午休之後最順。"],
           see:["整排童裝批發店","韓系童裝的版型和配色","會賢站 6 號出口的置物櫃"],
@@ -595,11 +606,12 @@ const TRIP = {
           how:"免費入場，不用預約。小吃攤多半收現金也收卡。零下的戶外站一兩小時很冷，暖暖包要帶著，小朋友的手套不要脫。", stay:"約 1 小時",
           fact:"原本公告 12/4 開幕，後來改成 12/11。",
           src:[["首爾冬季慶典報導","https://biz.heraldcorp.com/article/10959273"],["光化門聖誕市集資訊","https://baroga.kr/gwanghwamun-christmas-market-2026/"]] } },
-        { k:"d3d2", time:"12:30", cat:"food", title:"👫 廣藏市場午餐", desc:"地鐵鍾路 5 街站 8 號出口直達，09:00–23:00。綠豆煎餅、麻藥飯捲、生牛肉、生章魚；周邊有寢具店。午餐時段去，比晚上好走", tags:["walk"], must:true, map:"Gwangjang Market",
+        { k:"d3d2", time:"12:30", cat:"food", title:"👫 廣藏市場午餐", desc:"地鐵鍾路 5 街站 8 號出口直達，09:00–23:00。除了小吃也是購物點：Matin Kim、Marithé、SATUR 等潮牌約 5–8 折且可現場退稅；158 號棉被店老闆娘會中文、免費真空壓縮。午餐時段去比晚上好走", tags:["walk"], must:true, map:"Gwangjang Market",
           story:{ lead:"首爾最老的市場之一，吃小吃也能買棉被",
-          body:["廣藏市場在 1905 年開業，是韓國最早的常設市場之一，現在仍是首爾最熱鬧的傳統市場。","市場中央的小吃攤最有名，尤其是現磨現煎的綠豆煎餅；周邊有很多布料、韓服布料和寢具店，不少人專程來買棉被。"],
-          see:["綠豆煎餅攤現場磨豆、現煎","一口一條的麻藥飯捲","寢具店的韓式棉被"],
-          how:"市場裡很擠，推車不好走；叫車請定位到附近大路口，不要直接打市場名字。寢具優先看極細纖維小毯、被套、兒童睡袋——輕、好帶、尺寸容錯高；整床被胎先想清楚家裡哪張床要用（韓國 Q 約 150×200 或 170×230，和台灣雙人被邏輯不同），而且要從市場一路扛回民宿再扛到機場。", stay:"1–1.5 小時",
+          body:["廣藏市場在 1905 年開業，是韓國最早的常設市場之一，現在仍是首爾最熱鬧的傳統市場。","近年它從純小吃市場變成也能購物的地方：Matin Kim、Marithé、SATUR、KODAK、KIRSH 等潮牌在這裡設店，現場可領折扣約 5–8 折，還能直接退稅。"],
+          see:["綠豆煎餅攤現場磨豆、現煎","潮牌店：Matin Kim、Marithé、SATUR、KODAK、KIRSH","同場還有 Olive Young、星巴克、泡泡瑪特"],
+          how:"🛏 棉被這條我改口了：158 號棉被店可以免費抽真空壓縮，體積問題解決，所以被胎這趟變成可買——老闆娘會中文，直接問。但尺寸還是要先想清楚家裡哪張床用（韓國 Q 約 150×200 或 170×230，和台灣雙人被邏輯不同）。潮牌店記得帶護照辦現場退稅。市場裡很擠，推車不好走；叫車請定位到附近大路口。週六人多，先跟小孩約好集合點。", stay:"1–1.5 小時",
+          fact:"158 號棉被店免費抽真空壓縮，塞進行李箱沒問題。",
           src:[["VISIT SEOUL 首爾觀光","https://www.visitseoul.net/"]] } },
         { k:"d3g", time:"18:40", cat:"move", title:"叫車回弘大", desc:"光化門回弘大約 20 分。帶著市場戰利品的話叫大型車", tags:["taxi"] },
         { k:"d3h", time:"19:30", cat:"food", title:"👫 晚餐：新津島醬蟹（7 人）", desc:"麻浦區東橋洞 158-5，和民宿同一個洞，走得到。⚠️ 7 人務必先訂位；4 歲另外點熟食，醬蟹是生醃的；帶濕紙巾", tags:["walk"], must:true, map:"서울 마포구 동교동 158-5",
@@ -621,7 +633,7 @@ const TRIP = {
       items:[
         { k:"d5a", time:"07:30", cat:"stay", title:"退房、和朋友道別", desc:"朋友搭 10:50 金浦的班機，8:30 出門。行李前一晚就該打包完，今天只剩拎了就走", tags:["walk"] },
         { k:"d5b", time:"08:00", cat:"move", title:"AREX 一般列車到仁川 T2", desc:"約 60 分，09:00 前後到。週一早上路上會塞車，搭機場鐵路最準時。最晚 08:15 要上車——再晚就只剩 2.5 小時，櫃檯 11:30 關閉", tags:["train"], map:"Hongik University Station AREX" },
-        { k:"d5c", time:"09:30", cat:"shop", title:"仁川 T2 報到、退稅", desc:"先辦登機，再去退稅、領免稅品", tags:["walk"], map:"Incheon Airport Terminal 2" },
+        { k:"d5c", time:"09:30", cat:"shop", title:"仁川 T2 報到、退稅、Olive Young", desc:"先辦登機 → 出關前掃退稅單 → 出境後到自助退稅櫃檯兌現。T2 有一間很大的 Olive Young，沒買齊的美妝保養在這裡補，買完直接放隨身包", tags:["walk"], map:"Incheon Airport Terminal 2" },
         { k:"d5d", time:"12:30", cat:"move", title:"起飛回台灣", desc:"台灣時間 14:20 抵達桃園", tags:["flight"] },
       ], tip:"今天不排任何行程。08:00 出車最穩，08:15 是底線：AREX 約 60 分，加上在弘大入口站走到月台的時間，09:40 前要進 T2。前一天滑雪到 19:30 才回來，早上一定比你想的慢——行李 12/20 晚上就打包完。肉製品、新鮮蔬果不能帶回台灣，罰款很重。" },
   ],
@@ -640,6 +652,7 @@ const TRIP = {
     { k:"t10", t:"Uber 綁卡並在台灣先測試", note:"" },
     { k:"t11", t:"帶防水手套、毛帽、暖暖包、保溫瓶", note:"手套務必從台灣帶，雪場現場不一定有兒童尺寸" },
     { k:"t11b", t:"12/20 滑雪回來當晚把行李打包完", note:"隔天 08:00 就要出門趕 12:30 班機，早上不要留事情" },
+    { k:"t14b", t:"出發前量好小孩現在的尺寸", note:"鞋長、身高、外套。童裝街和 North Face 都要按尺寸挑，量完記在手機裡" },
     { k:"t15", t:"不帶嬰兒推車，改帶腰凳或輕便背巾", note:"北村坡道、南大門與廣藏市場的窄巷、聖誕季人潮、雪場——推車幾乎都用不上" },
     { k:"t12", t:"準備滑雪日現場現金 ₩40,000–60,000", note:"頭盔強制 ₩10,000；護目鏡+頭盔 ₩20,000、手套 ₩20,000，只收現金" },
     { k:"t13", t:"向房東要一份正式韓文地址並存截圖", note:"計程車備案用，網路斷了也看得到" },
@@ -802,6 +815,31 @@ const TRIP = {
     ],
     note: "出口編號以現場指標為準。站內找出口看「출구」，轉車看「환승」，確認方向看「방면」。",
   },
+  shopping: {
+    title: "購物清單",
+    lead: "按「尺寸」找，不要按「店」找——難買的尺寸先處理，買到就打勾。",
+    sizes: [
+      ["29 cm 防水鞋（大人）", "明洞 The North Face 優先", 1],
+      ["110 cm 兒童長版外套", "明洞優先，南大門備選", 1],
+      ["19 cm 兒童防水靴", "明洞 B1 兒童區", 1],
+      ["110 cm 童裝、保暖內搭", "南大門童裝城", 0],
+      ["24.5 cm 鞋款（大人）", "明洞或聖水順路看", 0],
+      ["S 號與 L 號服飾", "白標、潮牌店對照尺寸表", 0],
+      ["棉被（涼被或冬被）", "廣藏 158 號，可真空壓縮", 0],
+      ["Olive Young 補貨", "12/21 仁川機場買", 0],
+    ],
+    tax: [
+      ["現場退稅", "The North Face 明洞店、廣藏市場潮牌店可現場退。結帳時出示護照，金額當場扣掉，最省事。"],
+      ["機場退稅", "其他店家給的退稅單收好，12/21 在仁川機場出關前先掃單，出境後到自助退稅櫃檯兌現。"],
+      ["單據保管", "退稅單、收據、護照放同一個隨身夾層。醫美和購物的單據分開收，回家對帳比較清楚。"],
+    ],
+    bags: [
+      ["第一天先買鞋和外套", "29 cm 防水鞋、110 cm 長版外套體積最大。第一天買好，後面幾天直接穿出門，行李箱就不用塞。"],
+      ["棉被放最後", "12/19 在廣藏買的棉被先抽真空壓縮再入箱，上面再疊童裝和潮牌服飾。"],
+      ["機場補貨放隨身", "12/21 在仁川機場 Olive Young 買的直接進隨身包，不用再開託運行李。"],
+    ],
+    note: "⚠️ 收藏裡新世界免稅店的免費星巴克券與行動電源活動寫到 2025/12/31，已經結束，不用特地繞去領。12/20 滑雪日不排任何購物。",
+  },
   stays: [
     { name:"弘大住宿（和朋友同住）", nights:"12/17–12/21（4 晚）", address:"弘大入口站 1 號出口步行 3–7 分鐘（完整地址見手機地址卡）", checkin:"待確認", checkout:"待確認", map:"홍대입구역 1번 출구", note:"弘大入口站 1 號出口步行約 3–7 分鐘；AREX 一般列車直達弘大入口站" },
   ],
@@ -881,7 +919,7 @@ function nowLocal(){
 const dayDiff = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
 
 function renderNav(){
-  const links = [["home","首頁"],["prep","準備"],["flights","航班"],["days","行程"],["list","清單"],["stay","住宿"],["metro","地鐵"],["costs","費用"],["essentials","必備"]];
+  const links = [["home","首頁"],["prep","準備"],["flights","航班"],["days","行程"],["list","清單"],["shopping","購物"],["stay","住宿"],["metro","地鐵"],["costs","費用"],["essentials","必備"]];
   document.getElementById("topnav").innerHTML = `<span class="brand">${esc(TRIP.short)}</span>` +
     links.map(([id, n]) => `<a href="#${id}" data-id="${id}">${n}</a>`).join("");
 }
@@ -1051,6 +1089,26 @@ function renderCosts(){
     ${c.note ? `<p class="muted" style="margin-top:12px">${esc(c.note)}</p>` : ""}`;
 }
 
+function renderShopping(){
+  const g = TRIP.shopping, el = document.getElementById("shopping");
+  if (!g) { el.remove(); return; }
+  const done = store.get("shop", {});
+  el.innerHTML = `<h2>🛍 ${esc(g.title)}</h2>
+    <p class="muted" style="margin:0 0 12px">${esc(g.lead)}</p>
+    <div class="card">${g.sizes.map(([t, w, pri], i) => `
+      <label class="sz${done["s"+i] ? " on" : ""}"><input type="checkbox" data-shop="s${i}"${done["s"+i] ? " checked" : ""}>
+        <span class="sz-t"><b>${esc(t)}</b>${pri ? `<em>難買</em>` : ""}<small>${esc(w)}</small></span></label>`).join("")}</div>
+    <h3 style="margin:24px 0 0">🧾 退稅</h3>
+    <div class="card">${g.tax.map(([a, b]) => `<div class="shop"><div class="sh-h"><b>${esc(a)}</b></div><small>${esc(b)}</small></div>`).join("")}</div>
+    <h3 style="margin:24px 0 0">🧳 行李怎麼裝</h3>
+    <div class="card">${g.bags.map(([a, b]) => `<div class="shop"><div class="sh-h"><b>${esc(a)}</b></div><small>${esc(b)}</small></div>`).join("")}</div>
+    <p class="mwarn" style="margin-top:14px">${esc(g.note)}</p>`;
+  el.querySelectorAll("[data-shop]").forEach(c => c.onchange = () => {
+    const d = store.get("shop", {}); d[c.dataset.shop] = c.checked; store.set("shop", d);
+    c.closest(".sz").classList.toggle("on", c.checked);
+  });
+}
+
 function renderMetro(){
   const m = TRIP.metro, el = document.getElementById("metro");
   if (!m) { el.remove(); return; }
@@ -1200,7 +1258,7 @@ if (SHOW_SWITCHER && !new URLSearchParams(location.search).has("bare")) {
     if (b) b.click();
   }, { passive: true });
 })();
-renderNav(); renderHome(); renderPrep(); renderFlights(); renderDays(true); renderList(); renderStay(); renderMetro(); renderCosts(); renderEssentials(); initFX(); renderFoot(); watchNav();
+renderNav(); renderHome(); renderPrep(); renderFlights(); renderDays(true); renderList(); renderShopping(); renderStay(); renderMetro(); renderCosts(); renderEssentials(); initFX(); renderFoot(); watchNav();
 </script>
 </body>
 </html>
