@@ -399,6 +399,16 @@ h3{font-size:17px;margin:0 0 4px}
 .foot{text-align:center;color:var(--muted);font-size:13px;margin:34px 0 24px}
 .foot a{font-weight:700}
 
+.shop{padding:12px 0;border-bottom:1px dashed var(--bc)}
+.shop:last-child{border-bottom:0}
+.sh-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.sh-h b{font-size:18px}
+.sh-h span{font-size:15px;color:var(--ink)}
+.sh-h i{font-style:normal;font-size:13px;color:var(--muted);margin-left:auto}
+.shop small{display:block;margin-top:5px;font-size:13.5px;line-height:1.7;color:var(--muted)}
+.howto{margin:12px 0 0;padding-left:20px}
+.howto li{font-size:14px;line-height:1.8;color:var(--muted);margin-bottom:4px}
+
 .fx-rates{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
 .fx-cell{text-align:center;padding:10px 4px;border-radius:12px;background:var(--tint)}
 .fx-cell span{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
@@ -662,6 +672,20 @@ const TRIP = {
       total: "約 ₩350,000–450,000",
       backup: "備案：出發前到銀行開通金融卡「國際提款」並設 4 位數密碼（台灣的 6 位數在韓國 ATM 刷不過）。弘大、明洞的 CU／GS25 都有 Global ATM，每筆約 ₩3,500 ＋ 台灣發卡行手續費，一次領 ₩200,000 以上才划算。用不到也沒損失。",
       warn: "換錢所多半 09:00–20:00、週日縮短或公休。12/17 是星期四，正常營業。弘大入口站附近也有幾家，住宿走得到，當備案。",
+      shops: [
+        ["대사관환전소", "大使館換錢所", "明洞 2 街一帶", "最有名的一家，匯率穩定。缺點是人多要排隊"],
+        ["일품향", "一品香", "大使館轉角大樓的地下室", "美金匯率常再好一點，而且幾乎不用排隊。⚠️ 有資料說已改名「明洞換錢咖啡廳」，現場找不到就問旁邊店家"],
+        ["대신환전소", "大信換錢所", "明洞", "匯率在明洞一帶也屬漂亮"],
+        ["MONEYPLANET", "—", "明洞等地", "朋友的行程表上提到的那家，首爾多處有自助換匯機"],
+        ["K-exchange", "—", "明洞店", "營業到 22:00，晚上才有空時的備案"],
+      ],
+      how: [
+        "走 2–3 家比牌子上的數字再換，走幾步路的價差有時比你想的多。",
+        "不要問「匯率多少」，直接問「US$300 換多少韓元」——拿到實拿金額最準，不用管牌子怎麼標。",
+        "$100 大鈔的牌價比 $20、$50 好，所以台灣領鈔時就指定百元鈔。",
+        "多數換錢所不另收手續費，匯差就是他們的利潤。",
+        "當場點清楚再離開，離櫃後很難處理。",
+      ],
     },
     tels: [
       ["119", "火警・救護車", "韓國境內直撥"],
@@ -1085,6 +1109,10 @@ function renderEssentials(){
     <div class="card">${e.cash.steps.map(([a,b,d]) => `<div class="cost"><span class="t"><b>${esc(a)}</b><small>${esc(d)}</small></span><span class="v">${esc(b)}</span></div>`).join("")}</div>
     <h4 style="margin:18px 0 8px;font-size:15px">現金大概要多少</h4>
     <div class="card">${e.cash.need.map(([a,b]) => `<div class="cost"><span class="t"><b>${esc(a)}</b></span><span class="v">${esc(b)}</span></div>`).join("")}<div class="cost" style="border-top:2px solid var(--bc);margin-top:4px;padding-top:12px"><span class="t"><b>合計</b></span><span class="v">${esc(e.cash.total)}</span></div></div>
+    ${e.cash.shops ? `
+    <h4 style="margin:18px 0 8px;font-size:15px">明洞換錢所</h4>
+    <div class="card">${e.cash.shops.map(([ko, zh, loc, note]) => `<div class="shop"><div class="sh-h"><b>${esc(ko)}</b>${zh !== "—" ? `<span>${esc(zh)}</span>` : ""}<i>${esc(loc)}</i></div><small>${esc(note)}</small></div>`).join("")}</div>` : ""}
+    ${e.cash.how ? `<ul class="howto">${e.cash.how.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
     <p class="mwarn" style="margin-top:12px">⚠️ ${esc(e.cash.warn)}</p>
     <p class="muted" style="margin-top:10px">${esc(e.cash.backup)}</p>` : ""}
     <h3 style="margin:26px 0 0">☎️ 緊急電話</h3>
