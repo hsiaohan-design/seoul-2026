@@ -523,7 +523,7 @@ const TRIP = {
         { k:"d1a", time:"07:50", cat:"move", title:"桃園機場起飛", desc:"華航早班機，機上有餐，小朋友可以先補眠", tags:["flight"] },
         { k:"d1b", time:"11:20", cat:"move", title:"抵達仁川 T2", desc:"入境、領行李，順便開通 eSIM、買 T-money 卡（小朋友要買兒童卡）", tags:["walk"] },
         { k:"d1c", time:"12:30", cat:"move", title:"AREX 一般列車到弘大入口", desc:"搭「一般列車」才會停弘大入口（直達列車不停），約 60 分；行李太多可以改叫大型車", tags:["train"], map:"Incheon Airport Terminal 2 AREX" },
-        { k:"d1d", time:"13:45", cat:"stay", title:"到住宿放行李", desc:"弘大入口站 1 號出口，步行約 3–7 分鐘", tags:["walk"], map:"홍대입구역 1번 출구" },
+        { k:"d1d", time:"13:45", cat:"stay", title:"到住宿放行李", desc:"弘大入口站 1 號出口 → 面向馬路右轉 → 在 SHOOPEN 再右轉（約 5 公尺）→ 直走 2 個街區 → 過紅綠燈左轉 → 第二個轉角右轉，前方 20 公尺左手邊的黃色房子。入住時間 16:00 起，提早到可以先寄放行李", tags:["walk"], map:"홍대입구역 1번 출구" },
         { k:"d1e", time:"14:15", cat:"move", title:"前往明洞", desc:"2 號線弘大入口 → 乙支路入口（約 18 分），1 號出口走 5–7 分鐘進明洞街；或 AREX 到首爾站轉 4 號線 2 站到明洞站", tags:["train"], map:"Myeongdong Station Seoul" },
         { k:"d1f0", time:"14:50", cat:"shop", title:"明洞 The North Face", desc:"明洞站 2 號出口走出來就看得到，整棟 4 層樓（STORE & CAFE），退溪路 128 號，10:00–21:00。💱 順便把美金換掉——明洞匯率全首爾最好。也在這裡吃午餐或點心", tags:["walk"], must:true, map:"서울 중구 퇴계로 128",
           story:{ lead:"在韓國買羽絨和雪衣，比台灣划算也更保暖",
@@ -665,7 +665,7 @@ const TRIP = {
       ko: "홍대입구역 1번 출구",
       ko2: "마포구 동교동 (홍대)",
       en: "Hongik Univ. Stn. Exit 1, Mapo-gu, Seoul",
-      note: "完整門牌、郵遞區號與聯絡電話都在手機的「民宿地址卡」圖片裡，不放網頁。出發前存進相簿＋設成最愛，給司機看圖片最快。門口是黃色牆面＋白色 Luda 字樣。",
+      note: "完整門牌、聯絡電話、房東給的步行路線都在手機的「民宿地址卡」圖片裡，不放網頁。出發前存進相簿＋設成最愛，給司機看圖片最快。認「黃色房子」＋白色 Luda 字樣。門鎖密碼和 WiFi 密碼在 Airbnb 訊息裡。",
       map: "홍대입구역 1번 출구",
     },
     cash: {
@@ -865,8 +865,18 @@ const TRIP = {
     },
     note: "⚠️ 收藏裡新世界免稅店的免費星巴克券與行動電源活動寫到 2025/12/31，已經結束，不用特地繞去領。12/20 滑雪日不排任何購物。",
   },
+  houseRules: {
+    title: "房屋守則",
+    items: ["室內禁止吸菸","進屋請脫鞋","外出時關閉所有電器和電燈","垃圾請分類","請勿在樓梯上奔跑或玩耍","使用室內樓梯時請勿攜帶行李","請在房源內照顧好孩子"],
+    note: "門鎖密碼和 WiFi 密碼在 Airbnb 的訊息裡，沒有放進這個網頁。",
+  },
+  rideTimes: {
+    title: "從弘大入口站搭地鐵",
+    items: [["光화문 光化門","17 分"],["동대문 東大門","18 分"],["이태원 梨泰院","20 分"],["명동 明洞","25 分"],["신사동 新沙洞","35 分"],["강남 江南","37 分"]],
+    note: "計程車起步價：一般（Ilban，黃色）₩4,800；Mobum（高級）₩6,500。可用現金、T-money 或信用卡。多數司機不說英語，用韓文地址卡最快。",
+  },
   stays: [
-    { name:"弘大住宿（和朋友同住）", nights:"12/17–12/21（4 晚）", address:"弘大入口站 1 號出口步行 3–7 分鐘（完整地址見手機地址卡）", checkin:"待確認", checkout:"待確認", map:"홍대입구역 1번 출구", note:"弘大入口站 1 號出口步行約 3–7 分鐘；AREX 一般列車直達弘大入口站" },
+    { name:"Luda Guest House（和朋友同住）", nights:"12/17–12/21（4 晚）", address:"弘大入口站 1 號出口步行 2 分（完整門牌見手機的民宿地址卡）", checkin:"16:00–次日 02:00", checkout:"12/21 08:00 出發", map:"홍대입구역 1번 출구", note:"房東說明的走法：1 號出口面向馬路右轉 → 在 SHOOPEN 再右轉（距出口約 5 公尺）→ 直走 2 個街區 → 穿過紅綠燈後左轉 → 第二個轉角右轉，前方 20 公尺左手邊的黃色房子。6 房 4.5 衛，可住 16 人以上，你們包 1、2 樓。" },
   ],
   credit: { text:"用 trip-guide skill 製作", url:"https://github.com/Joanne9N/trip-guide-skill" },
 };
@@ -1099,7 +1109,13 @@ function renderStay(){
       <dl class="kv"><dt>日期</dt><dd>${esc(s.nights)}</dd><dt>入住</dt><dd>${esc(s.checkin)}${/\d/.test(s.checkin) ? " 之後" : ""}</dd><dt>退房</dt><dd>${esc(s.checkout)}${/\d/.test(s.checkout) ? " 之前" : ""}</dd><dt>地址</dt><dd>${esc(s.address)}</dd></dl>
       ${s.note ? `<p class="muted">${esc(s.note)}</p>` : ""}
       <div class="btns"><a class="btn main" href="${mapUrl(s.map || s.address)}" target="_blank" rel="noopener">📍 開地圖</a></div>
-    </div>`).join("");
+    </div>`).join("")
+  + (TRIP.houseRules ? `<h3 style="margin:24px 0 0">📋 ${esc(TRIP.houseRules.title)}</h3>
+      <div class="card"><ul class="howto" style="margin:0">${TRIP.houseRules.items.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+      <p class="muted" style="margin-top:10px">${esc(TRIP.houseRules.note)}</p>` : "")
+  + (TRIP.rideTimes ? `<h3 style="margin:24px 0 0">🚇 ${esc(TRIP.rideTimes.title)}</h3>
+      <div class="card">${TRIP.rideTimes.items.map(([a, b]) => `<div class="cost"><span class="t"><b>${esc(a)}</b></span><span class="v">${esc(b)}</span></div>`).join("")}</div>
+      <p class="muted" style="margin-top:10px">${esc(TRIP.rideTimes.note)}</p>` : "");
 }
 
 function renderCosts(){
